@@ -122,6 +122,13 @@
       "amount": 43.9,
       "paidBy": "haa",
       "id": "rmwgi19xc3mwf"
+    },
+    {
+      "date": "2026-11-29",
+      "desc": "غرشتين ماء",
+      "amount": 16,
+      "paidBy": "haa",
+      "id": "rmx24v57o1xp9"
     }
   ],
   "expensePayments": [
@@ -143,7 +150,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-29T17:46:21.828Z",
+    "updatedAt": "2026-11-29T17:48:53.914Z",
     "by": ""
   }
 }
