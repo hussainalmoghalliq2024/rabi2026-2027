@@ -129,6 +129,15 @@
       "amount": 16,
       "paidBy": "haa",
       "id": "rmx24v57o1xp9"
+    },
+    {
+      "id": "rmx307urr291d",
+      "pid": "045538483c364a85",
+      "date": "2026-11-30",
+      "desc": "test",
+      "amount": 100,
+      "paidBy": "haa",
+      "by": "HAA (طلب)"
     }
   ],
   "expensePayments": [
@@ -156,7 +165,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-29T17:49:51.684Z",
-    "by": ""
+    "updatedAt": "2026-11-30T08:26:32.199Z",
+    "by": "data.json"
   }
 }
