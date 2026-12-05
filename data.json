@@ -129,6 +129,14 @@
       "amount": 16,
       "paidBy": "haa",
       "id": "rmx24v57o1xp9"
+    },
+    {
+      "date": "2026-12-05",
+      "desc": "كرتون ماي",
+      "amount": 11,
+      "paidBy": "hjm",
+      "id": "rmxakqv7wrmk1",
+      "by": "حسين"
     }
   ],
   "expensePayments": [
@@ -156,7 +164,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-30T08:27:53.327Z",
-    "by": "data.json"
+    "updatedAt": "2026-12-05T15:35:36.748Z",
+    "by": "حسين"
   }
 }
