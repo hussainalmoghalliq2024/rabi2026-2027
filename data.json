@@ -137,6 +137,14 @@
       "paidBy": "hjm",
       "id": "rmxakqv7wrmk1",
       "by": "حسين"
+    },
+    {
+      "date": "2026-12-13",
+      "desc": "فاتروة الكهرباء للشقة",
+      "amount": 110.95,
+      "paidBy": "hjm",
+      "id": "rmxlgk2c1x9lg",
+      "by": "حسين"
     }
   ],
   "expensePayments": [
@@ -164,7 +172,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-05T15:35:36.748Z",
+    "updatedAt": "2026-12-13T06:23:48.771Z",
     "by": "حسين"
   }
 }
