@@ -169,10 +169,17 @@
       "date": "2026-11-29",
       "amount": 48.47,
       "id": "rmx24wen04juv"
+    },
+    {
+      "member": "siraj",
+      "date": "2026-11-30",
+      "amount": 97.7,
+      "id": "rmxlip4q74hlw",
+      "by": "data.json"
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-13T06:26:27.318Z",
+    "updatedAt": "2026-12-13T07:23:45.543Z",
     "by": "data.json"
   }
 }
