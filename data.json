@@ -145,6 +145,14 @@
       "paidBy": "hjm",
       "id": "rmxlgk2c1x9lg",
       "by": "حسين"
+    },
+    {
+      "date": "2026-12-19",
+      "desc": "كرتون ماء",
+      "amount": 11,
+      "paidBy": "hjm",
+      "id": "rmxylpq6et8xe",
+      "by": "حسين"
     }
   ],
   "expensePayments": [
@@ -179,7 +187,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-13T07:26:02.980Z",
-    "by": "data.json"
+    "updatedAt": "2026-12-22T11:09:10.996Z",
+    "by": "حسين"
   }
 }
