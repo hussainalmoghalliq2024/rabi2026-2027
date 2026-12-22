@@ -153,6 +153,14 @@
       "paidBy": "hjm",
       "id": "rmxylpq6et8xe",
       "by": "حسين"
+    },
+    {
+      "date": "2026-12-22",
+      "desc": "ماء",
+      "amount": 2,
+      "paidBy": "hjm",
+      "id": "rmxyp5drn5wrs",
+      "by": "حسين"
     }
   ],
   "expensePayments": [
@@ -187,7 +195,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-22T11:09:10.996Z",
+    "updatedAt": "2026-12-22T12:45:20.240Z",
     "by": "حسين"
   }
 }
