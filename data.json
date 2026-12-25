@@ -192,10 +192,17 @@
       "amount": 97.7,
       "id": "rmxlip4q74hlw",
       "by": "data.json"
+    },
+    {
+      "member": "haa",
+      "date": "2026-12-25",
+      "amount": 34.31,
+      "note": "دفع من جهة أبو علي",
+      "id": "rmy2yrqj3dmh7"
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-22T12:45:20.240Z",
-    "by": "حسين"
+    "updatedAt": "2026-12-25T12:25:44.906Z",
+    "by": ""
   }
 }
