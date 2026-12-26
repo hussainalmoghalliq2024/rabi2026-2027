@@ -199,10 +199,17 @@
       "amount": 34.31,
       "note": "دفع من جهة أبو علي",
       "id": "rmy2yrqj3dmh7"
+    },
+    {
+      "member": "siraj",
+      "date": "2026-12-26",
+      "amount": 44.98,
+      "note": "دفع من جهة سراج",
+      "id": "rmy4pg837cw7d"
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-25T12:25:44.906Z",
+    "updatedAt": "2026-12-26T17:40:24.202Z",
     "by": ""
   }
 }
