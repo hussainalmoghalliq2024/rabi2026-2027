@@ -9,25 +9,25 @@
   "members": [
     {
       "key": "haa",
-      "name": "Hussain Alahmed",
-      "abbr": "HAA",
-      "ini": "HA",
+      "name": "حسين الأحمد",
+      "abbr": "حسين الأحمد",
+      "ini": "حأ",
       "role": "tenant",
       "color": "#4f8ef7"
     },
     {
       "key": "siraj",
-      "name": "Siraj Quraish",
-      "abbr": "Siraj",
-      "ini": "SQ",
+      "name": "سراج قريش",
+      "abbr": "سراج",
+      "ini": "سق",
       "role": "tenant",
       "color": "#2ea44f"
     },
     {
       "key": "hjm",
-      "name": "Hussain Almoghalliq",
-      "abbr": "HJM",
-      "ini": "HM",
+      "name": "حسين المغلق",
+      "abbr": "حسين المغلق",
+      "ini": "حم",
       "role": "hub",
       "color": "#a78bfa"
     }

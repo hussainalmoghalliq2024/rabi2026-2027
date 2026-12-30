@@ -196,7 +196,7 @@ body.admin .fab-req{display:none;}
 .hero{background:var(--sur);border:1px solid var(--blue-d);border-radius:16px;padding:16px;margin-bottom:18px;}
 .hero-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
 .hero-hi{font-size:17px;font-weight:900;}
-.hero-chg{font-size:12px;color:var(--blue);cursor:pointer;text-decoration:underline;}
+.hero-chg{margin-right:auto;font-size:13px;padding:8px 12px;border-color:var(--blue-d);color:var(--blue);white-space:nowrap;}
 .hero-lbl{font-size:13px;color:var(--mut);}
 .hero-amt{font-size:34px;font-weight:900;direction:ltr;text-align:right;line-height:1.25;margin:2px 0 10px;}
 .hero-amt.due{color:var(--amber);}
@@ -386,9 +386,9 @@ const SEED = {
   schema: 1,
   contract: { start: '2026-10-14', end: '2027-10-13', totalRent: 30700, label: 'أجار سنة كاملة — 14 أكتوبر 2026 إلى 13 أكتوبر 2027' },
   members: [
-    { key: 'haa',   name: 'Hussain Alahmed',     abbr: 'HAA',   ini: 'HA', role: 'tenant', color: '#4f8ef7' },
-    { key: 'siraj', name: 'Siraj Quraish',        abbr: 'Siraj', ini: 'SQ', role: 'tenant', color: '#2ea44f' },
-    { key: 'hjm',   name: 'Hussain Almoghalliq',  abbr: 'HJM',   ini: 'HM', role: 'hub',    color: '#a78bfa' }
+    { key: 'haa',   name: 'حسين الأحمد',     abbr: 'حسين الأحمد',   ini: 'حأ', role: 'tenant', color: '#4f8ef7' },
+    { key: 'siraj', name: 'سراج قريش',        abbr: 'سراج', ini: 'سق', role: 'tenant', color: '#2ea44f' },
+    { key: 'hjm',   name: 'حسين المغلق',  abbr: 'حسين المغلق',   ini: 'حم', role: 'hub',    color: '#a78bfa' }
   ],
   rentCredits: [
     { id: 'c1', member: 'haa',   date: '2026-10-01', amount: 162.64,  note: 'مسترجع من أجار مدة أكتوبر 2025 إلى أكتوبر 2026' },
@@ -772,13 +772,13 @@ function rentDueNow(p) { const t = todayStr(); return r2(sum(p.rows.filter(r => 
 function accountHero(k, inDetail) {
   const m = M(k), p = S.C.per[k]; if (!m || !p) return '';
   const av = '<div class="mav" style="background:' + hexA(m.color, .15) + ';color:' + m.color + '">' + esc(m.ini || m.abbr.slice(0, 2)) + '</div>';
-  const chg = inDetail ? '' : '<div class="hero-chg" onclick="pickMe(\'\')">هذا لست أنا — تغيير الاسم</div>';
+  const chg = inDetail ? '' : '<button class="btn hero-chg" onclick="pickMe(\'\')">🔄 ليس أنا؟ غيّر الاسم</button>';
   if (p.hub) {
     const tenants = S.data.members.filter(x => x.role !== 'hub');
     const tot = r2(S.C.owedRent + S.C.owedExp);
     const lines = tenants.map(x => { const q = S.C.per[x.key];
       return '<div class="hl"><span>' + esc(x.name) + '<small>إيجار ' + fmt(Math.max(0, q.rentRemaining)) + ' · عزبة ' + fmt(Math.max(0, q.expRemaining)) + '</small></span><b>' + fmt(Math.max(0, q.rentRemaining) + Math.max(0, q.expRemaining)) + '</b></div>'; }).join('');
-    return '<div class="hero" style="border-color:' + m.color + '"><div class="hero-top">' + av + '<div><div class="hero-hi">حساب ' + esc(m.name) + '</div>' + chg + '</div></div>' +
+    return '<div class="hero" style="border-color:' + m.color + '"><div class="hero-top">' + av + '<div><div class="hero-hi">حساب ' + esc(m.name) + '</div></div>' + chg + '</div>' +
       '<div class="hero-lbl">باقٍ لك على الأعضاء (إيجار السنة + العزبة)</div>' +
       '<div class="hero-amt ' + (tot < 0.5 ? 'ok' : 'due') + '">' + (tot < 0.5 ? '✅ لا شيء متبقٍ' : fmt(tot)) + '</div>' + lines + '</div>';
   }
@@ -788,7 +788,7 @@ function accountHero(k, inDetail) {
   const hubM = S.data.members.find(x => x.role === 'hub');
   const rows = allPayRows(k).map(r => '<div class="pl"><div>' + r.label + '<div class="pl-d">' + dLabel(r.date) + (r.note ? ' · ' + esc(r.note) : '') + '</div></div><b>' + fmt(r.amount) + '</b></div>').join('') || '<div class="empty">لا توجد دفعات مسجلة بعد</div>';
   const expLine = expOwe > 0.5 ? fmt(expOwe) : expCredit > 0.5 ? 'لك ' + fmt(expCredit) : '✅ مسدد';
-  return '<div class="hero" style="border-color:' + m.color + '">' + (inDetail ? '' : '<div class="hero-top">' + av + '<div><div class="hero-hi">حسابك يا ' + esc(m.name) + '</div>' + chg + '</div></div>') +
+  return '<div class="hero" style="border-color:' + m.color + '">' + (inDetail ? '' : '<div class="hero-top">' + av + '<div><div class="hero-hi">حسابك يا ' + esc(m.name) + '</div></div>' + chg + '</div>') +
     '<div class="hero-lbl">المطلوب منك الآن</div>' +
     '<div class="hero-amt ' + (ok ? 'ok' : 'due') + '">' + (ok ? '✅ لا شيء مطلوب الآن' : fmt(now)) + '</div>' +
     '<div class="hl"><span>🏠 الإيجار<small>الشهور التي بدأت حتى اليوم ولم تُسدَّد</small></span><b>' + (rentNow < 0.5 ? '✅ مسدد' : fmt(rentNow)) + '</b></div>' +
