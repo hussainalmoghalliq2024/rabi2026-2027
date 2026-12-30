@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>شقة الربيع 2026-2027</title>
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="شقة الربيع — نظام المصروفات المشتركة 2026-2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شقة الربيع">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:title" content="شقة الربيع">
+<meta property="og:description" content="نظام المصروفات المشتركة 2026-2027">
+<meta property="og:image" content="https://hussainalmoghalliq2024.github.io/rabi2026-2027/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -21,7 +33,7 @@ button{font-family:inherit;}
 .hdr{background:linear-gradient(135deg,#0d1117,#161b22,#0a1220);border-bottom:1px solid var(--blue-d);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;gap:12px;flex-wrap:wrap;}
 .hdr-l{display:flex;align-items:center;gap:12px;}
 .hdr-r{display:flex;gap:8px;flex-wrap:wrap;}
-.logo{width:44px;height:44px;background:radial-gradient(circle at 30% 30%,var(--blue),var(--blue-d));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.logo{width:44px;height:44px;border-radius:11px;object-fit:cover;flex-shrink:0;}
 .hdr h1{font-size:20px;font-weight:900;color:var(--blue);}
 .hdr .sub{font-size:11px;color:var(--mut);}
 #file-time{font-size:10px;color:var(--mut);margin-top:1px;}
@@ -277,12 +289,21 @@ body.admin .fab-req{display:none;}
   .twrap table.rc-pay td:empty{display:none;}
   .twrap table.rc-exp td[colspan],.twrap table.rc-pay td[colspan]{grid-column:1 / -1!important;grid-row:auto!important;font-size:14px!important;font-weight:400!important;}
 }
+
+.inst{display:none;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(79,142,247,.18),rgba(46,164,79,.14));border:1px solid var(--blue-d);border-radius:14px;padding:12px 14px;margin-bottom:16px;}
+.inst.show{display:flex;}
+.inst img{width:46px;height:46px;border-radius:11px;flex-shrink:0;}
+.inst .it{flex:1;min-width:0;}
+.inst .it b{display:block;font-size:15px;}
+.inst .it span{font-size:12px;color:var(--mut);}
+.inst .x{background:transparent;border:none;color:var(--mut);font-size:20px;padding:6px;cursor:pointer;}
+.stepsl{margin:6px 0 0;padding-right:20px;line-height:2.1;font-size:15px;}
 </style>
 </head>
 <body>
 <div class="hdr">
   <div class="hdr-l">
-    <div class="logo">🏠</div>
+    <img class="logo" src="icon-192.png" alt="شعار شقة الربيع">
     <div>
       <h1>شقة الربيع</h1>
       <div class="sub">نظام المصروفات المشتركة 2026-2027</div>
@@ -311,6 +332,7 @@ body.admin .fab-req{display:none;}
   <div id="errbox"></div>
   <div id="app" style="display:none">
     <div class="panel active" id="tab0">
+      <div id="install-box"></div>
       <div id="my-account"></div>
       <details class="mx how"><summary>❓ كيف تُحسب الأرقام؟</summary>
         <ul>
@@ -1185,7 +1207,37 @@ async function doRejectReq(id) {
   } catch (e) { formErr(e.message); setBusy(false, 'نعم، ارفض'); }
 }
 
+// ═══════════════ INSTALL AS AN APP (PWA) ═══════════════
+let deferredInstall = null;
+const LS_INST = 'rabi27_inst_hide';
+const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = () => /android/i.test(navigator.userAgent);
+function renderInstall() {
+  const b = $('install-box'); if (!b) return;
+  let hidden = false; try { hidden = Date.now() - Number(localStorage.getItem(LS_INST) || 0) < 7 * 864e5; } catch (e) {}
+  const can = !isStandalone() && !hidden && (deferredInstall || isIOS() || isAndroid());
+  b.className = 'inst' + (can ? ' show' : '');
+  b.innerHTML = can ? '<img src="icon-192.png" alt=""><div class="it"><b>📲 ثبّت «شقة الربيع» على جوالك</b><span>يفتح مثل أي تطبيق من الشاشة الرئيسية، بضغطة واحدة</span></div>' +
+    '<button class="btn primary sm" onclick="installApp()">تثبيت</button><button class="x" onclick="hideInstall()" aria-label="إخفاء">✕</button>' : '';
+}
+function hideInstall() { try { localStorage.setItem(LS_INST, String(Date.now())); } catch (e) {} renderInstall(); }
+async function installApp() {
+  if (deferredInstall) {
+    try { deferredInstall.prompt(); await deferredInstall.userChoice; } catch (e) {}
+    deferredInstall = null; renderInstall(); return;
+  }
+  const steps = isIOS()
+    ? '<li>افتح هذه الصفحة في <b>Safari</b> (وليس من داخل واتساب أو تطبيق آخر).</li><li>اضغط زر المشاركة <b>⬆︎</b> (المربع والسهم) أسفل الشاشة.</li><li>مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«إضافة»</b> — ستجد أيقونة «شقة الربيع» على شاشتك.</li>'
+    : '<li>افتح هذه الصفحة في <b>Chrome</b> (وليس من داخل واتساب أو تطبيق آخر).</li><li>اضغط قائمة المتصفح <b>⋮</b> أعلى الشاشة.</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«تثبيت»</b> — ستجد أيقونة «شقة الربيع» على شاشتك.</li>';
+  showModal('<h3>📲 تثبيت «شقة الربيع» على الجوال</h3><ol class="stepsl">' + steps + '</ol><div class="mact"><button class="btn primary" onclick="closeModal()">تمام</button></div>');
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; renderInstall(); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; renderInstall(); toast('✅ تم تثبيت التطبيق'); });
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+
 init();
+renderInstall();
 </script>
 </body>
 </html>
