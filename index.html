@@ -190,6 +190,93 @@ body.admin .fab-req{display:none;}
 .rq .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .rq .mact{margin-top:10px;}
 @media(max-width:640px){.rq .row2{grid-template-columns:1fr;}}
+
+/* ===== mobile-first UX (accounts hero, bottom nav, card tables) ===== */
+.tab .ti{margin-left:6px;}
+.hero{background:var(--sur);border:1px solid var(--blue-d);border-radius:16px;padding:16px;margin-bottom:18px;}
+.hero-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.hero-hi{font-size:17px;font-weight:900;}
+.hero-chg{font-size:12px;color:var(--blue);cursor:pointer;text-decoration:underline;}
+.hero-lbl{font-size:13px;color:var(--mut);}
+.hero-amt{font-size:34px;font-weight:900;direction:ltr;text-align:right;line-height:1.25;margin:2px 0 10px;}
+.hero-amt.due{color:var(--amber);}
+.hero-amt.ok{color:var(--green);font-size:24px;direction:rtl;}
+.hl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--bdr);font-size:14px;line-height:1.6;}
+.hl small{display:block;color:var(--mut);font-size:11px;}
+.hl b{direction:ltr;white-space:nowrap;}
+.prog-bar{height:10px;background:var(--bdr);border-radius:99px;overflow:hidden;}
+.prog-bar i{display:block;height:100%;background:var(--green);border-radius:99px;}
+.prog-txt{font-size:12px;color:var(--mut);margin:6px 0 10px;line-height:1.8;}
+.prog-txt b{color:var(--txt);direction:ltr;display:inline-block;}
+.pick{display:grid;gap:10px;margin-top:12px;}
+.pickbtn{padding:14px;font-size:16px;text-align:right;min-height:52px;}
+.pl{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--bdr);font-size:13px;line-height:1.6;}
+.pl:last-child{border-bottom:none;}
+.pl .pl-d{color:var(--mut);font-size:11px;}
+.pl b{direction:ltr;white-space:nowrap;}
+.hero details.mx{border:1px solid var(--bdr);border-radius:11px;margin:10px 0;}
+.hero .btn.go{width:100%;margin-top:6px;min-height:46px;}
+.how{margin-bottom:18px;background:var(--sur);border:1px solid var(--bdr);border-radius:11px;}
+.how ul{padding-right:18px;margin-top:8px;line-height:2;color:var(--mut);}
+@media(max-width:640px){
+  body{font-size:16px;}
+  .hdr{padding:9px 12px;gap:8px;flex-wrap:nowrap;}
+  .logo{width:38px;height:38px;font-size:19px;}
+  .hdr h1{font-size:18px;}
+  .hdr .sub{display:none;}
+  .hdr-r{flex-wrap:nowrap;gap:6px;}
+  .hbtn{padding:0 11px;font-size:18px;min-height:42px;min-width:42px;}
+  .hbtn .lbl{display:none;}
+  #btn-request{display:none;}
+  .tabs{position:fixed;bottom:0;left:0;right:0;z-index:250;padding:0 0 env(safe-area-inset-bottom);display:flex;overflow:visible;border-top:1px solid var(--bdr);border-bottom:none;background:var(--sur);gap:0;}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border:none;border-radius:0;font-size:11px;min-width:0;}
+  .tab .ti{font-size:21px;margin:0;line-height:1.1;}
+  .tab.active{background:transparent;border:none;margin-bottom:0;color:var(--blue);box-shadow:inset 0 3px 0 var(--blue);}
+  .tab.atab{display:none;}
+  body.admin .tab.atab{display:flex;}
+  .main{padding:14px 12px 110px;}
+  .fab-req{bottom:calc(76px + env(safe-area-inset-bottom));left:12px;padding:13px 18px;font-size:16px;}
+  .fab{bottom:calc(76px + env(safe-area-inset-bottom));left:12px;}
+  .toast{bottom:150px;}
+  .btn,.pill{min-height:42px;}
+  .btn.sm{min-height:38px;}
+  .ibtn{min-height:38px;min-width:38px;}
+  .cards{grid-template-columns:1fr 1fr;gap:10px;}
+  .card .cv{font-size:18px;}
+  .hero-amt{font-size:32px;}
+  /* tables become readable cards */
+  .twrap table:not(.keep){min-width:0;display:block;}
+  .twrap table:not(.keep) thead{display:none;}
+  .twrap table:not(.keep) tbody{display:block;}
+  .twrap table:not(.keep) tr{display:block;padding:10px 14px;border-bottom:1px solid var(--bdr);}
+  .twrap table:not(.keep) tr:last-child{border-bottom:none;}
+  .twrap table:not(.keep) td{display:block;padding:3px 0;border:none;font-size:14px;line-height:1.6;}
+  .twrap table:not(.keep) td[data-label]::before{content:attr(data-label) ": ";color:var(--mut);font-size:12px;}
+  .twrap table:not(.keep) td.acol{display:none;}
+  body.admin .twrap table:not(.keep) td.acol{display:block;margin-top:4px;}
+  .twrap table:not(.keep) td.empty{text-align:center;}
+}
+
+@media(max-width:640px){
+  .twrap table:not(.keep) tr{padding:9px 14px;}
+  .twrap table:not(.keep) td{padding:2px 0;font-size:14px;}
+  .twrap table.rc-exp tr,.twrap table.rc-pay tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:1px;align-items:center;}
+  .twrap table.rc-exp td,.twrap table.rc-pay td{grid-column:1;}
+  .twrap table.rc-exp td:nth-child(1){grid-row:2;font-size:12px;color:var(--mut);}
+  .twrap table.rc-exp td:nth-child(2){grid-row:1;font-size:15px;font-weight:700;}
+  .twrap table.rc-exp td:nth-child(3){grid-column:2;grid-row:1 / span 2;font-size:16px;}
+  .twrap table.rc-exp td:nth-child(4){grid-row:3;}
+  .twrap table.rc-exp td:nth-child(5){grid-row:4;font-size:12px;}
+  .twrap table.rc-exp td:nth-child(-n+3)::before{content:none!important;}
+  .twrap table.rc-pay td:nth-child(1){grid-row:2;font-size:12px;color:var(--mut);}
+  .twrap table.rc-pay td:nth-child(2){grid-row:1;}
+  .twrap table.rc-pay td:nth-child(3){grid-row:3;}
+  .twrap table.rc-pay td:nth-child(4){grid-column:2;grid-row:1 / span 2;font-size:16px;}
+  .twrap table.rc-pay td:nth-child(5){grid-row:4;font-size:12px;}
+  .twrap table.rc-pay td:nth-child(1)::before,.twrap table.rc-pay td:nth-child(2)::before,.twrap table.rc-pay td:nth-child(4)::before,.twrap table.rc-pay td:nth-child(5)::before{content:none!important;}
+  .twrap table.rc-pay td:empty{display:none;}
+  .twrap table.rc-exp td[colspan],.twrap table.rc-pay td[colspan]{grid-column:1 / -1!important;grid-row:auto!important;font-size:14px!important;font-weight:400!important;}
+}
 </style>
 </head>
 <body>
@@ -203,20 +290,20 @@ body.admin .fab-req{display:none;}
     </div>
   </div>
   <div class="hdr-r">
-    <button class="hbtn req" id="btn-request" onclick="openRequest()">🧾 إضافة عزبة</button>
-    <button class="hbtn" id="btn-refresh" onclick="doRefresh()">🔄 تحديث</button>
-    <button class="hbtn" onclick="downloadBackup()">⬇ نسخة احتياطية</button>
-    <button class="hbtn" id="btn-admin" onclick="adminBtn()">🔒 دخول المسؤول</button>
+    <button class="hbtn req" id="btn-request" onclick="openRequest()">🧾<span class="lbl"> إضافة عزبة</span></button>
+    <button class="hbtn" id="btn-refresh" onclick="doRefresh()" aria-label="تحديث" title="تحديث">🔄<span class="lbl"> تحديث</span></button>
+    <button class="hbtn" onclick="downloadBackup()" aria-label="نسخة احتياطية" title="نسخة احتياطية">⬇<span class="lbl"> نسخة احتياطية</span></button>
+    <button class="hbtn" id="btn-admin" onclick="adminBtn()" aria-label="دخول المسؤول" title="دخول المسؤول">🔒<span class="lbl"> دخول المسؤول</span></button>
   </div>
 </div>
 <div class="adminbar">🔓 وضع المسؤول — كل تعديل يُحفظ مباشرة في GitHub <span id="adminname"></span> <a id="adminbar-req" href="#requests" onclick="showTab(5);return false" style="display:none;margin-right:10px;background:var(--red);color:#fff;border-radius:99px;padding:2px 12px;text-decoration:none;font-weight:700"></a></div>
 <div class="tabs">
-  <button class="tab active" onclick="showTab(0)">📊 نظرة عامة</button>
-  <button class="tab" onclick="showTab(1)">👥 الأعضاء</button>
-  <button class="tab" onclick="showTab(2)">📅 الشهور</button>
-  <button class="tab" onclick="showTab(3)">🧾 المصروفات</button>
-  <button class="tab" onclick="showTab(4)">💳 الدفعات</button>
-  <button class="tab atab" onclick="showTab(5)">📥 الطلبات <span class="cnt" id="req-count"></span></button>
+  <button class="tab active" onclick="showTab(0)"><span class="ti">🏠</span><span class="tl">الرئيسية</span></button>
+  <button class="tab" onclick="showTab(1)"><span class="ti">👥</span><span class="tl">الأعضاء</span></button>
+  <button class="tab" onclick="showTab(2)"><span class="ti">📅</span><span class="tl">الشهور</span></button>
+  <button class="tab" onclick="showTab(3)"><span class="ti">🧾</span><span class="tl">المصروفات</span></button>
+  <button class="tab" onclick="showTab(4)"><span class="ti">💳</span><span class="tl">الدفعات</span></button>
+  <button class="tab atab" onclick="showTab(5)"><span class="ti">📥</span><span class="tl">الطلبات <span class="cnt" id="req-count"></span></span></button>
 </div>
 <div class="main">
   <div id="banner"></div>
@@ -224,12 +311,22 @@ body.admin .fab-req{display:none;}
   <div id="errbox"></div>
   <div id="app" style="display:none">
     <div class="panel active" id="tab0">
-      <div class="stitle">ملخص عام</div>
+      <div id="my-account"></div>
+      <details class="mx how"><summary>❓ كيف تُحسب الأرقام؟</summary>
+        <ul>
+          <li>إيجار السنة يُقسم على أيام العقد، ثم على عدد الساكنين في كل يوم.</li>
+          <li>أي مبلغ دفعته (أو رصيد مسترجع) يسدّد أقدم شهر أولاً.</li>
+          <li>«العزبة» هي المصروفات المشتركة (ماء، كهرباء…) وتُقسم بالتساوي، ومن دفعها من جيبه تُحسب له.</li>
+          <li>«رصيد له» يعني أنه دفع أكثر من حصته.</li>
+          <li>دفعت شيئاً للشقة؟ اضغط «🧾 إضافة عزبة» وسجّله، ويظهر بعد موافقة المسؤول.</li>
+        </ul>
+      </details>
+      <div class="stitle">ملخص الشقة</div>
       <div class="cards" id="ov-cards"></div>
       <div class="stitle">ملخص الأعضاء</div>
       <div class="mgrid" id="ov-members"></div>
       <div class="stitle">جدول الإيجار الشهري المستحق على كل عضو</div>
-      <div class="twrap"><table><thead id="rs-head"></thead><tbody id="rs-body"></tbody></table></div>
+      <div class="twrap"><table class="keep"><thead id="rs-head"></thead><tbody id="rs-body"></tbody></table></div>
     </div>
     <div class="panel" id="tab1">
       <div id="mem-list">
@@ -249,13 +346,13 @@ body.admin .fab-req{display:none;}
     <div class="panel" id="tab3">
       <div class="stitle"><span>جميع مصروفات العزبة</span><button class="btn sm aonly" onclick="openForm('expense')">＋ مصروف</button></div>
       <div class="pills" id="exp-pills"></div>
-      <div class="twrap"><table>
+      <div class="twrap"><table class="rc-exp">
         <thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>دفعه</th><th>يُقسم على</th><th class="acol"></th></tr></thead>
         <tbody id="exp-body"></tbody></table></div>
     </div>
     <div class="panel" id="tab4">
       <div class="stitle"><span>سجل الدفعات والأرصدة</span><span><button class="btn sm aonly" onclick="openForm('rentPay')">＋ دفعة إيجار</button> <button class="btn sm aonly" onclick="openForm('expPay')">＋ دفعة عزبة</button></span></div>
-      <div class="twrap"><table>
+      <div class="twrap"><table class="rc-pay">
         <thead><tr><th>التاريخ</th><th>النوع</th><th>العضو</th><th>المبلغ</th><th>ملاحظة</th><th class="acol"></th></tr></thead>
         <tbody id="pay-body"></tbody></table></div>
     </div>
@@ -569,7 +666,7 @@ function isAdmin() { return !!getPw(); }
 function syncAdminUI() {
   const a = isAdmin();
   document.body.classList.toggle('admin', a);
-  $('btn-admin').textContent = a ? '🔓 خروج المسؤول' : '🔒 دخول المسؤول';
+  $('btn-admin').innerHTML = a ? '🔓<span class="lbl"> خروج المسؤول</span>' : '🔒<span class="lbl"> دخول المسؤول</span>';
   $('adminname').textContent = adminName() ? '(' + adminName() + ')' : '';
   if (!a && S.tab === 5) showTab(0);
 }
@@ -613,6 +710,7 @@ function doRefresh() { return load(!!S.data); }
 async function init() {
   try { localStorage.removeItem('rabi27_token'); sessionStorage.removeItem('rabi27_token'); } catch (e) {}
   S.wantReq = location.hash === '#requests';
+  try { const q = new URLSearchParams(location.search).get('me'); if (q && /^[A-Za-z0-9_-]{1,20}$/.test(q)) localStorage.setItem('rabi27_me', q); } catch (e) {}
   syncAdminUI();
   const c = readCache();
   if (c) { setData(c); showApp(); setBanner('L', '📦 عرض آخر نسخة محفوظة — جاري التحديث...'); }
@@ -635,6 +733,7 @@ function render() {
   if (!S.data) return;
   $('file-time').textContent = S.data.meta && S.data.meta.updatedAt ? 'آخر تحديث: ' + new Date(S.data.meta.updatedAt).toLocaleString('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }) : '';
   renderOverview(); renderMembersTab(); renderMonths(); renderExpenses(); renderPayments(); renderRequests();
+  labelTables();
 }
 function showTab(i) {
   S.tab = i;
@@ -665,6 +764,59 @@ function memberCard(m) {
     '<div class="mcard-b">' + rows.map(r => '<div class="mr"><span class="mrl">' + r[0] + '</span><span class="mrr" style="' + (r[2] ? 'color:' + r[2] : '') + '">' + r[1] + '</span></div>').join('') + '</div>' +
     '<div class="mcard-f"><span>اضغط للتفاصيل</span><span style="color:var(--blue);font-size:16px">←</span></div></div>';
 }
+// ═══════════════ MY ACCOUNT (plain-language view for each member) ═══════════════
+const LS_ME = 'rabi27_me';
+function myKey() { try { return localStorage.getItem(LS_ME) || ''; } catch (e) { return ''; } }
+function pickMe(k) { try { if (k) localStorage.setItem(LS_ME, k); else localStorage.removeItem(LS_ME); } catch (e) {} renderOverview(); }
+function rentDueNow(p) { const t = todayStr(); return r2(sum(p.rows.filter(r => (r.mk + '-01') <= t).map(r => Math.max(0, r.rentBal)))); }
+function accountHero(k, inDetail) {
+  const m = M(k), p = S.C.per[k]; if (!m || !p) return '';
+  const av = '<div class="mav" style="background:' + hexA(m.color, .15) + ';color:' + m.color + '">' + esc(m.ini || m.abbr.slice(0, 2)) + '</div>';
+  const chg = inDetail ? '' : '<div class="hero-chg" onclick="pickMe(\'\')">هذا لست أنا — تغيير الاسم</div>';
+  if (p.hub) {
+    const tenants = S.data.members.filter(x => x.role !== 'hub');
+    const tot = r2(S.C.owedRent + S.C.owedExp);
+    const lines = tenants.map(x => { const q = S.C.per[x.key];
+      return '<div class="hl"><span>' + esc(x.name) + '<small>إيجار ' + fmt(Math.max(0, q.rentRemaining)) + ' · عزبة ' + fmt(Math.max(0, q.expRemaining)) + '</small></span><b>' + fmt(Math.max(0, q.rentRemaining) + Math.max(0, q.expRemaining)) + '</b></div>'; }).join('');
+    return '<div class="hero" style="border-color:' + m.color + '"><div class="hero-top">' + av + '<div><div class="hero-hi">حساب ' + esc(m.name) + '</div>' + chg + '</div></div>' +
+      '<div class="hero-lbl">باقٍ لك على الأعضاء (إيجار السنة + العزبة)</div>' +
+      '<div class="hero-amt ' + (tot < 0.5 ? 'ok' : 'due') + '">' + (tot < 0.5 ? '✅ لا شيء متبقٍ' : fmt(tot)) + '</div>' + lines + '</div>';
+  }
+  const rentNow = rentDueNow(p), expOwe = Math.max(0, p.expRemaining), expCredit = Math.max(0, -p.expRemaining);
+  const now = r2(rentNow + expOwe), ok = now < 0.5;
+  const covered = p.creditSum + p.paySum, pct = p.rentDue > 0 ? Math.max(0, Math.min(100, Math.round(covered / p.rentDue * 100))) : 0;
+  const hubM = S.data.members.find(x => x.role === 'hub');
+  const rows = allPayRows(k).map(r => '<div class="pl"><div>' + r.label + '<div class="pl-d">' + dLabel(r.date) + (r.note ? ' · ' + esc(r.note) : '') + '</div></div><b>' + fmt(r.amount) + '</b></div>').join('') || '<div class="empty">لا توجد دفعات مسجلة بعد</div>';
+  const expLine = expOwe > 0.5 ? fmt(expOwe) : expCredit > 0.5 ? 'لك ' + fmt(expCredit) : '✅ مسدد';
+  return '<div class="hero" style="border-color:' + m.color + '">' + (inDetail ? '' : '<div class="hero-top">' + av + '<div><div class="hero-hi">حسابك يا ' + esc(m.name) + '</div>' + chg + '</div></div>') +
+    '<div class="hero-lbl">المطلوب منك الآن</div>' +
+    '<div class="hero-amt ' + (ok ? 'ok' : 'due') + '">' + (ok ? '✅ لا شيء مطلوب الآن' : fmt(now)) + '</div>' +
+    '<div class="hl"><span>🏠 الإيجار<small>الشهور التي بدأت حتى اليوم ولم تُسدَّد</small></span><b>' + (rentNow < 0.5 ? '✅ مسدد' : fmt(rentNow)) + '</b></div>' +
+    '<div class="hl"><span>🛒 العزبة<small>حصتك من المصروفات المشتركة بعد ما دفعته</small></span><b>' + expLine + '</b></div>' +
+    '<div class="hl"><span>📅 الباقي على إيجار السنة كاملة</span><b>' + fmt(Math.max(0, p.rentRemaining)) + '</b></div>' +
+    '<div class="prog-txt">تم تغطية <b>' + fmt(covered) + '</b> من حصتك في إيجار السنة <b>' + fmt(p.rentDue) + '</b> — أي <b>' + pct + '%</b></div>' +
+    '<div class="prog-bar"><i style="width:' + pct + '%"></i></div>' +
+    '<details class="mx"><summary>💸 وين راحت فلوسي؟</summary>' +
+      '<div class="pl"><div>🏠 إيجار السنة ' + fmt(S.data.contract.totalRent, 0) + ' يدفعه ' + esc(hubM ? hubM.name : 'المضيف') + ' للمالك<div class="pl-d">حصتك منه ' + fmt(p.rentDue) + '</div></div></div>' + rows +
+      '<div class="pl"><div>🛒 حصتك من مصروفات العزبة</div><b>' + fmt(p.expShare) + '</b></div>' +
+      '<div class="pl"><div>دفعتَه من جيبك للعزبة</div><b>' + fmt(p.expPaid) + '</b></div>' +
+      '<div class="pl"><div>سدّدته للمضيف (تسوية)</div><b>' + fmt(p.settle) + '</b></div></details>' +
+    (inDetail ? '' : '<button class="btn primary go" onclick="openMember(\'' + k + '\')">📋 كل التفاصيل شهراً بشهر ←</button>') + '</div>';
+}
+function accountSection() {
+  const k = myKey();
+  if (k && M(k)) return accountHero(k, false);
+  return '<div class="hero"><div class="hero-hi">أهلاً 👋 من أنت؟</div><div class="help">اختر اسمك لتشوف حسابك: كم عليك الآن وكم دفعت، وفي أي شيء راحت المبالغ.</div><div class="pick">' +
+    S.data.members.map(m => '<button class="btn pickbtn" style="border-color:' + m.color + '" onclick="pickMe(\'' + m.key + '\')">' + esc(m.name) + '</button>').join('') + '</div></div>';
+}
+// turns each table row into a labelled card on phones (CSS reads data-label)
+function labelTables() {
+  document.querySelectorAll('.twrap table').forEach(t => {
+    const hs = Array.from(t.querySelectorAll('thead th')).map(h => h.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr => Array.from(tr.children).forEach((td, i) => { if (!td.hasAttribute('colspan') && hs[i]) td.setAttribute('data-label', hs[i]); }));
+  });
+}
+
 function openMember(k) { S.member = k; showTab(1); renderMembersTab(); window.scrollTo(0, 0); }
 function closeDet() { S.member = null; renderMembersTab(); }
 
@@ -672,6 +824,7 @@ function renderOverview() {
   const c = S.data.contract, C = S.C, todayT = pd(todayStr());
   const act = activeOn(S.data, todayT).length || S.data.members.length;
   const left = Math.max(0, Math.round((pd(c.end) - Math.max(todayT, pd(c.start))) / DAY) + 1);
+  $('my-account').innerHTML = accountSection();
   $('ov-cards').innerHTML =
     '<div class="card"><div class="cl">الإيجار السنوي</div><div class="cv blue">' + fmt(c.totalRent, 0) + '</div><div class="cs">' + esc(c.label || '') + '</div></div>' +
     '<div class="card"><div class="cl">الإيجار اليومي للشقة</div><div class="cv">' + fmt(C.rent.daily) + '</div><div class="cs">' + fmt(C.rent.daily / act) + ' للفرد (' + act + ' أشخاص)</div></div>' +
@@ -688,6 +841,7 @@ function renderMembersTab() {
   const list = $('mem-list'), det = $('mem-det');
   if (S.member && M(S.member)) { list.style.display = 'none'; det.style.display = 'block'; $('mem-det-body').innerHTML = memberDetail(S.member); }
   else { S.member = null; list.style.display = 'block'; det.style.display = 'none'; $('mem-grid').innerHTML = S.data.members.map(memberCard).join(''); }
+  labelTables();
 }
 
 function payTable(rows, withMember) {
@@ -752,7 +906,7 @@ function memberDetail(k) {
   }
   const totalsHtml = '<div class="totals-box">' + totals.map(t => '<div class="tot-row"><span class="tot-l">' + t[0] + '</span><span class="tot-v ' + t[2] + '" style="' + (t[3] ? 'color:' + t[3] : '') + '">' + t[1] + '</span></div>').join('') + '</div>';
   const payRows = p.hub ? allPayRows(null) : allPayRows(k);
-  return head + totalsHtml +
+  return head + accountHero(k, true) + '<details class="mx" style="margin-bottom:18px;border:1px solid var(--bdr);border-radius:11px"><summary>📋 كل الأرقام بالتفصيل</summary>' + totalsHtml + '</details>' +
     '<div class="stitle">' + (p.hub ? 'الدفعات المستلمة من الأعضاء' : 'سجل دفعاته وأرصدته') + '</div><div class="twrap">' + payTable(payRows, p.hub) + '</div>' +
     '<div class="stitle">حالة كل شهر — الأجار والعزبة</div><div class="ms-grid">' + (monthsHtml || '<div class="empty">لا توجد بيانات</div>') + '</div>';
 }
@@ -782,8 +936,9 @@ function monthDetail(mk) {
     return '<tr><td>' + chip(m.key) + '</td><td><span class="ltr">' + (rentMo && rentMo.due[m.key] ? fmt(rentMo.due[m.key]) : '—') + '</span></td><td><span class="ltr">' + fmt(pm.share) + '</span></td><td><span class="ltr">' + fmt(pm.paid) + '</span></td><td><span class="ltr" style="color:' + (Math.abs(b) < 0.5 ? 'var(--green)' : b > 0 ? 'var(--red)' : 'var(--blue)') + '">' + (Math.abs(b) < 0.5 ? '✓' : (b > 0 ? '+' : '') + fmt(b)) + '</span></td></tr>'; }).join('');
   $('mo-det').style.display = 'block';
   $('mo-det').innerHTML = '<div class="stitle"><span>' + mkLabel(mk) + '</span><button class="btn sm aonly" onclick="openForm(\'expense\',null,{date:\'' + preset + '\'})">＋ مصروف لهذا الشهر</button></div>' +
-    '<div class="twrap"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>دفعه</th><th>القسمة</th><th class="acol"></th></tr></thead><tbody>' + (rowsHtml || '<tr><td colspan="6" class="empty">لا توجد مصروفات في هذا الشهر</td></tr>') + '</tbody></table></div>' +
+    '<div class="twrap"><table class="rc-exp"><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>دفعه</th><th>القسمة</th><th class="acol"></th></tr></thead><tbody>' + (rowsHtml || '<tr><td colspan="6" class="empty">لا توجد مصروفات في هذا الشهر</td></tr>') + '</tbody></table></div>' +
     '<div class="twrap"><table><thead><tr><th>العضو</th><th>إيجار الشهر</th><th>حصته من العزبة</th><th>ما دفعه</th><th>رصيد العزبة</th></tr></thead><tbody>' + memRows + '</tbody></table></div>';
+  labelTables();
 }
 
 function renderExpenses() {
