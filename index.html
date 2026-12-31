@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="شقة الربيع — نظام المصروفات المشتركة 2026-2027">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" href="mark-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -303,7 +303,7 @@ body.admin .fab-req{display:none;}
 <body>
 <div class="hdr">
   <div class="hdr-l">
-    <img class="logo" src="icon-192.png" alt="شعار شقة الربيع">
+    <img class="logo" src="mark-192.png" alt="شعار شقة الربيع">
     <div>
       <h1>شقة الربيع</h1>
       <div class="sub">نظام المصروفات المشتركة 2026-2027</div>
@@ -1218,7 +1218,7 @@ function renderInstall() {
   let hidden = false; try { hidden = Date.now() - Number(localStorage.getItem(LS_INST) || 0) < 7 * 864e5; } catch (e) {}
   const can = !isStandalone() && !hidden && (deferredInstall || isIOS() || isAndroid());
   b.className = 'inst' + (can ? ' show' : '');
-  b.innerHTML = can ? '<img src="icon-192.png" alt=""><div class="it"><b>📲 ثبّت «شقة الربيع» على جوالك</b><span>يفتح مثل أي تطبيق من الشاشة الرئيسية، بضغطة واحدة</span></div>' +
+  b.innerHTML = can ? '<img src="mark-192.png" alt=""><div class="it"><b>📲 ثبّت «شقة الربيع» على جوالك</b><span>يفتح مثل أي تطبيق من الشاشة الرئيسية، بضغطة واحدة</span></div>' +
     '<button class="btn primary sm" onclick="installApp()">تثبيت</button><button class="x" onclick="hideInstall()" aria-label="إخفاء">✕</button>' : '';
 }
 function hideInstall() { try { localStorage.setItem(LS_INST, String(Date.now())); } catch (e) {} renderInstall(); }
